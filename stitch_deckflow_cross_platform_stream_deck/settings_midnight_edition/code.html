@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DeckFlow Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "inverse-surface": "#e2e2e2",
+                "surface-container-low": "#1b1b1b",
+                "inverse-on-surface": "#303030",
+                "on-tertiary-fixed": "#351000",
+                "tertiary-fixed-dim": "#ffb595",
+                "on-tertiary": "#571e00",
+                "secondary-fixed-dim": "#adc6ff",
+                "on-primary-container": "#00285c",
+                "on-primary-fixed-variant": "#004493",
+                "surface-container-lowest": "#0e0e0e",
+                "secondary-container": "#26467d",
+                "on-surface-variant": "#c1c6d7",
+                "outline-variant": "#414755",
+                "on-surface": "#e2e2e2",
+                "primary": "#adc6ff",
+                "surface-container-highest": "#353535",
+                "outline": "#8b90a0",
+                "surface-tint": "#adc6ff",
+                "on-secondary-fixed": "#001a41",
+                "surface-dim": "#131313",
+                "tertiary-container": "#ef6719",
+                "on-error": "#690005",
+                "inverse-primary": "#005bc1",
+                "on-error-container": "#ffdad6",
+                "on-tertiary-fixed-variant": "#7c2e00",
+                "background": "#131313",
+                "on-secondary-fixed-variant": "#26467d",
+                "on-primary": "#002e69",
+                "surface-variant": "#353535",
+                "tertiary": "#ffb595",
+                "surface-container-high": "#2a2a2a",
+                "surface": "#131313",
+                "on-secondary": "#082f65",
+                "secondary": "#adc6ff",
+                "on-primary-fixed": "#001a41",
+                "error": "#ffb4ab",
+                "primary-fixed-dim": "#adc6ff",
+                "tertiary-fixed": "#ffdbcc",
+                "on-background": "#e2e2e2",
+                "error-container": "#93000a",
+                "on-secondary-container": "#98b5f3",
+                "primary-container": "#4b8eff",
+                "primary-fixed": "#d8e2ff",
+                "secondary-fixed": "#d8e2ff",
+                "on-tertiary-container": "#4c1a00",
+                "surface-bright": "#393939",
+                "surface-container": "#1f1f1f"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "unit": "4px",
+                "container-max": "1200px",
+                "margin-mobile": "16px",
+                "margin-desktop": "48px",
+                "gutter": "24px"
+            },
+            "fontFamily": {
+                "headline-lg-mobile": ["Inter"],
+                "body-lg": ["Inter"],
+                "label-sm": ["Inter"],
+                "label-md": ["Inter"],
+                "headline-lg": ["Inter"],
+                "headline-md": ["Inter"],
+                "body-md": ["Inter"],
+                "display": ["Inter"]
+            },
+            "fontSize": {
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0e0e0e;
+            color: #e2e2e2;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-glow {
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 right-0 backdrop-blur-xl border-b border-white/5 bg-black/40 flex justify-between items-center px-6 h-16 z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-white">grid_view</span>
+<h1 class="text-label-md font-bold tracking-[0.2em] text-white">DECKFLOW</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white/70 cursor-pointer hover:text-white transition-colors p-2 rounded-lg">sensors</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 px-6 max-w-lg mx-auto space-y-6">
+<!-- Header Section -->
+<section class="mb-8">
+<h2 class="text-display text-white mb-2">Settings</h2>
+<p class="font-body-md text-body-md text-white/50">Manage your account and app configurations.</p>
+</section>
+<!-- User Profile Card -->
+<div class="glass-panel rounded-3xl p-6 mb-8 flex items-center gap-5">
+<div class="relative">
+<div class="w-16 h-16 rounded-2xl overflow-hidden ring-1 ring-white/20">
+<img alt="Alex River" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAj-UIbgZIAEnjrbFKaaPbaNtnhf9p4h8xJVZAWtYhok8DhoE4qOjsG9qN2wPWDQYp8CiMVqgrsj-ufYdLpulZkNTSFC9RFeeozEX-UW0Lg_12ytlrtxtLLi4jHeBEJ8AiEEwKy9DPMBRYXauqZf7Zf0AeFPTBBlJZy8y9N3JJlIW3z1507fCkiP7MqTc-d9ZUCrWIQ37rm0OO-lDo3_Kvmh70yT0wUS9otmz4fz-md-X8nWAtxoW1nz3RHWT4Zo0qCGlCdzDiSvE"/>
+</div>
+<div class="absolute -bottom-1 -right-1 w-5 h-5 bg-green-500 border-2 border-[#0e0e0e] rounded-full"></div>
+</div>
+<div class="flex-1">
+<h3 class="text-headline-md font-bold text-white">Alex River</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="text-label-sm font-bold tracking-wider text-white/40 uppercase">Pro Member</span>
+<span class="w-1 h-1 rounded-full bg-white/20"></span>
+<span class="text-label-sm text-white/40">Since 2023</span>
+</div>
+</div>
+</div>
+<!-- Settings Categories List -->
+<div class="space-y-2">
+<!-- Account -->
+<button class="w-full glass-panel rounded-2xl px-5 py-5 flex items-center justify-between group hover:bg-white/[0.06] transition-all duration-300">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center text-white ring-1 ring-white/10">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div class="text-left">
+<span class="block font-label-md text-white font-semibold">Account</span>
+<span class="text-label-sm text-white/40">Profile, email, security</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-white/30 group-hover:text-white transition-colors">chevron_right</span>
+</button>
+<!-- Connection -->
+<button class="w-full glass-panel rounded-2xl px-5 py-5 flex items-center justify-between group hover:bg-white/[0.06] transition-all duration-300">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center text-white ring-1 ring-white/10">
+<span class="material-symbols-outlined">sync</span>
+</div>
+<div class="text-left">
+<span class="block font-label-md text-white font-semibold">Connection</span>
+<span class="text-label-sm text-white/40">Hardware &amp; streaming tools</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-white/30 group-hover:text-white transition-colors">chevron_right</span>
+</button>
+<!-- Appearance -->
+<button class="w-full glass-panel rounded-2xl px-5 py-5 flex items-center justify-between group hover:bg-white/[0.06] transition-all duration-300">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center text-white ring-1 ring-white/10">
+<span class="material-symbols-outlined">palette</span>
+</div>
+<div class="text-left">
+<span class="block font-label-md text-white font-semibold">Appearance</span>
+<span class="text-label-sm text-white/40">Themes, layout, visuals</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-white/30 group-hover:text-white transition-colors">chevron_right</span>
+</button>
+<!-- Notifications -->
+<button class="w-full glass-panel rounded-2xl px-5 py-5 flex items-center justify-between group hover:bg-white/[0.06] transition-all duration-300">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center text-white ring-1 ring-white/10">
+<span class="material-symbols-outlined">notifications</span>
+</div>
+<div class="text-left">
+<span class="block font-label-md text-white font-semibold">Notifications</span>
+<span class="text-label-sm text-white/40">Alerts and activity updates</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-white/30 group-hover:text-white transition-colors">chevron_right</span>
+</button>
+<!-- Help -->
+<button class="w-full glass-panel rounded-2xl px-5 py-5 flex items-center justify-between group hover:bg-white/[0.06] transition-all duration-300">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center text-white ring-1 ring-white/10">
+<span class="material-symbols-outlined">help</span>
+</div>
+<div class="text-left">
+<span class="block font-label-md text-white font-semibold">Help &amp; Support</span>
+<span class="text-label-sm text-white/40">Guides and customer service</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-white/30 group-hover:text-white transition-colors">chevron_right</span>
+</button>
+</div>
+<!-- Sign Out Button -->
+<div class="pt-8 pb-12">
+<button class="w-full h-14 rounded-2xl bg-white/5 border border-white/10 text-white font-label-md hover:bg-white/10 hover:border-white/20 transition-all flex items-center justify-center gap-2 active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'opsz' 20">logout</span>
+            Sign Out
+        </button>
+<p class="text-center mt-8 font-label-sm text-white/20 tracking-widest uppercase">Version 2.4.0 • Build 892</p>
+</div>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 flex justify-around items-center h-20 px-4 backdrop-blur-3xl border-t border-white/5 bg-black/60">
+<!-- Dashboard -->
+<a class="flex flex-col items-center justify-center text-white/40 hover:text-white transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm mt-1">Home</span>
+</a>
+<!-- Monitoring -->
+<a class="flex flex-col items-center justify-center text-white/40 hover:text-white transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-sm mt-1">Status</span>
+</a>
+<!-- Layers -->
+<a class="flex flex-col items-center justify-center text-white/40 hover:text-white transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">layers</span>
+<span class="font-label-sm mt-1">Layouts</span>
+</a>
+<!-- Settings (ACTIVE) -->
+<a class="relative flex flex-col items-center justify-center text-white active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-sm mt-1">Settings</span>
+<div class="absolute -bottom-2 w-1.5 h-1.5 bg-white rounded-full"></div>
+</a>
+</nav>
+<!-- Micro-interaction script -->
+<script>
+    document.querySelectorAll('button').forEach(button => {
+        button.addEventListener('touchstart', () => {
+            button.classList.add('scale-[0.98]');
+        });
+        button.addEventListener('touchend', () => {
+            button.classList.remove('scale-[0.98]');
+        });
+    });
+</script>
+</body></html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DeckFlow - Midnight Premium</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#e2e2e2",
+                    "surface-container-low": "#1b1b1b",
+                    "inverse-on-surface": "#303030",
+                    "on-tertiary-fixed": "#351000",
+                    "tertiary-fixed-dim": "#ffb595",
+                    "on-tertiary": "#571e00",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "on-primary-container": "#00285c",
+                    "on-primary-fixed-variant": "#004493",
+                    "surface-container-lowest": "#0e0e0e",
+                    "secondary-container": "#26467d",
+                    "on-surface-variant": "#c1c6d7",
+                    "outline-variant": "#414755",
+                    "on-surface": "#e2e2e2",
+                    "primary": "#adc6ff",
+                    "surface-container-highest": "#353535",
+                    "outline": "#8b90a0",
+                    "surface-tint": "#adc6ff",
+                    "on-secondary-fixed": "#001a41",
+                    "surface-dim": "#131313",
+                    "tertiary-container": "#ef6719",
+                    "on-error": "#690005",
+                    "inverse-primary": "#005bc1",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#7c2e00",
+                    "background": "#131313",
+                    "on-secondary-fixed-variant": "#26467d",
+                    "on-primary": "#002e69",
+                    "surface-variant": "#353535",
+                    "tertiary": "#ffb595",
+                    "surface-container-high": "#2a2a2a",
+                    "surface": "#131313",
+                    "on-secondary": "#082f65",
+                    "secondary": "#adc6ff",
+                    "on-primary-fixed": "#001a41",
+                    "error": "#ffb4ab",
+                    "primary-fixed-dim": "#adc6ff",
+                    "tertiary-fixed": "#ffdbcc",
+                    "on-background": "#e2e2e2",
+                    "error-container": "#93000a",
+                    "on-secondary-container": "#98b5f3",
+                    "primary-container": "#4b8eff",
+                    "primary-fixed": "#d8e2ff",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-tertiary-container": "#4c1a00",
+                    "surface-bright": "#393939",
+                    "surface-container": "#1f1f1f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "container-max": "1200px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0", "fontWeight": "400"}],
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+        .midnight-glass {
+            background: rgba(19, 19, 19, 0.7);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .deep-input {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .deep-input:focus {
+            border-color: #adc6ff;
+            background: rgba(173, 198, 255, 0.05);
+            box-shadow: 0 0 20px rgba(173, 198, 255, 0.1);
+            outline: none;
+        }
+        .premium-button {
+            background: linear-gradient(135deg, #4b8eff 0%, #002e69 100%);
+            box-shadow: 0 4px 24px rgba(0, 46, 105, 0.4);
+        }
+        .premium-button:active {
+            transform: scale(0.98);
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(173, 198, 255, 0.4);
+        }
+        .bg-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(75, 142, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(173, 198, 255, 0.03) 0%, transparent 40%);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-6 font-body-md text-on-background">
+<div class="bg-mesh"></div>
+<!-- Login Container -->
+<main class="w-full max-w-[420px] z-10 flex flex-col items-center">
+<!-- Logo Section -->
+<div class="mb-10 flex flex-col items-center">
+<div class="w-20 h-20 mb-6 midnight-glass rounded-[1.5rem] flex items-center justify-center shadow-2xl">
+<span class="material-symbols-outlined text-primary text-[48px] text-glow" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+</div>
+<h1 class="font-display text-headline-lg text-on-surface text-glow tracking-tight uppercase">DECKFLOW</h1>
+<p class="font-label-md text-label-md text-outline mt-1 uppercase tracking-[0.2em]">Professional Core</p>
+</div>
+<!-- Midnight Glass Form Card -->
+<div class="midnight-glass w-full p-8 rounded-[2.5rem] shadow-2xl">
+<div class="space-y-6">
+<!-- Email Input -->
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant block ml-1 uppercase tracking-wider">Work Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">mail</span>
+<input class="deep-input w-full h-14 pl-12 pr-4 rounded-xl font-body-md text-on-surface placeholder:text-outline/40 focus:ring-0" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="space-y-2">
+<div class="flex justify-between items-center px-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Password</label>
+<a class="font-label-sm text-label-sm text-primary hover:text-primary-fixed transition-colors" href="#">Forgot?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">lock</span>
+<input class="deep-input w-full h-14 pl-12 pr-4 rounded-xl font-body-md text-on-surface placeholder:text-outline/40 focus:ring-0" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Sign In Button -->
+<button class="premium-button w-full h-14 rounded-xl font-label-md text-body-lg text-white font-semibold transition-all duration-300 mt-2">
+                Sign In
+            </button>
+<!-- Divider -->
+<div class="flex items-center gap-4 py-2">
+<div class="h-px bg-white/10 flex-1"></div>
+<span class="font-label-sm text-label-sm text-outline/60 uppercase tracking-widest">Connect</span>
+<div class="h-px bg-white/10 flex-1"></div>
+</div>
+<!-- Social Logins -->
+<div class="grid grid-cols-2 gap-4">
+<button class="midnight-glass flex items-center justify-center gap-3 h-12 rounded-xl font-label-md text-on-surface hover:bg-white/5 transition-all">
+<div class="w-5 h-5 bg-contain bg-no-repeat bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCpwYtSa3KpwLqbJmczVfAehyPvQ87lTrm3ZfGepZGZcq9ATPpd4ksVsyF2_ikNAPJyZ6L3bfF1MFmxc_lXiZlKuGr6AlKM2Y2pYPRic2hcPdeEXZnXqNruJ3eemls04tX_VUddldfEu6rzuv9szoaMf24Xb_d0z8LJqrpfxPl_YvW4o0tS2SdwMSE_8hMiOmEpXrPE5w9zEs4GaPyfUIv0b-IYwGD8H--Qz_XsxNLQky_aAB_8tEFGzRbFLyQ1yIZX4D-p3w5coU8')"></div>
+                    Google
+                </button>
+<button class="midnight-glass flex items-center justify-center gap-3 h-12 rounded-xl font-label-md text-on-surface hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">apps</span>
+                    Apple
+                </button>
+</div>
+</div>
+</div>
+<!-- Footer Links -->
+<p class="mt-10 font-label-md text-label-md text-outline">
+        Don't have an account? 
+        <a class="text-primary font-semibold ml-1 hover:underline" href="#">Create Account</a>
+</p>
+<!-- Status Indicator -->
+<div class="mt-12 flex items-center gap-3 midnight-glass px-5 py-2.5 rounded-full border-primary/20">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="font-label-sm text-label-sm text-primary font-bold tracking-[0.15em] uppercase">System Ready</span>
+</div>
+</main>
+<script>
+    // Interaction feedback for inputs
+    document.querySelectorAll('input').forEach(input => {
+        input.addEventListener('focus', () => {
+            const label = input.parentElement.parentElement.querySelector('label');
+            if(label) label.classList.add('text-primary');
+        });
+        input.addEventListener('blur', () => {
+            const label = input.parentElement.parentElement.querySelector('label');
+            if(label) label.classList.remove('text-primary');
+        });
+    });
+</script>
+</body></html>

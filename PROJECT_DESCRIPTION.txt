@@ -1,0 +1,55 @@
+========================================================================
+                         DECKFLOW PROJECT DESCRIPTION
+========================================================================
+
+DeckFlow is a cross-platform DIY Stream Deck solution that allows users to control their Windows PC remotely using a custom mobile application interface. It streams PC performance metrics to the mobile device and lets users map customizable buttons to PC macros, actions, volume/media control, and system tasks.
+
+1. ARCHITECTURE OVERVIEW
+------------------------------------------------------------------------
+The project is built on a Client-Server architecture:
+*   SERVER (Desktop Agent): Runs on Windows as a Python background service with a system tray controller. It listens for WebSocket connections from the mobile app on the local network (port 8765), runs system scripts, simulates hotkeys, and streams computer performance stats (CPU, RAM, temp, FPS, battery).
+*   CLIENT (Mobile App): Built with Flutter, connecting to the desktop agent via IP address. It presents a customizable grid layout of action buttons, switches configuration profiles, and renders PC health stats.
+
+2. TECH STACK & INDIVIDUAL DEPENDENCIES
+------------------------------------------------------------------------
+A. Desktop Agent (Python)
+   - websockets: Fast, async WebSocket server to communicate with the client.
+   - pyautogui: Mouse movement, click, and keystroke automation.
+   - keyboard & mouse: Simulates keyboard shortcuts, macro typing, and mouse actions.
+   - psutil: Collects system health metrics (CPU usage, virtual memory, laptop battery percentage).
+   - wmi: Interfaces with Windows Management Instrumentation to retrieve physical CPU temperatures.
+   - pywin32: Accesses native Windows display APIs to fetch refresh rates/FPS.
+   - customtkinter & pystray: Implements a tray icon and a modern control dashboard panel.
+
+B. Mobile App (Flutter / Dart)
+   - flutter_riverpod: State management architecture.
+   - web_socket_channel: High-performance WebSocket stream connection.
+   - sqflite & path: Local SQL database storing buttons and profile configurations offline.
+   - go_router: Type-safe screen navigation.
+   - firebase_core & firebase_auth: Firebase Integration to authenticate users and securely sync buttons across platforms.
+   - flutter_animate: Micro-animations and premium UI/UX transition effects.
+
+3. CORE FEATURES
+------------------------------------------------------------------------
+*   IP Local Connection: Connects instantly over local Wi-Fi by entering the PC's local IP address. Includes robust auto-reconnection and connection loss detection.
+*   Secure Handshake: Validates matching Firebase accounts between mobile and desktop agent so that unauthorized users on the same Wi-Fi cannot control your PC.
+*   System Performance Monitor (LIVE): Streams real-time computer health statistics (CPU %, RAM %, CPU Temperature in °C, display frequency in FPS, PC local IP, and battery status).
+*   Configurable Profiles: Users can create, rename, delete, and switch between profiles (e.g., Gaming, Streaming, Video Editing) to instantly swap the button grids.
+*   Button Action Categories:
+    - Media Controls: Play/Pause, Next Track, Previous Track.
+    - System Controls: Lock PC, Volume Up/Down, Toggle Mute, Taking Screenshot, Open Settings.
+    - Application Launch: Open specific software (.exe files/programs).
+    - Custom Shortcuts/Macros: Execute custom key combinations (e.g., Ctrl+Shift+Esc) or input text macros.
+*   Custom Button Design: Custom labels, grid locations, background colors, custom icons (from a pre-selected library), and base64 custom icon uploads.
+
+4. WORKSPACE DIRECTORY STRUCTURE
+------------------------------------------------------------------------
+*   `deckflow/`: Flutter mobile app source code (contains components, providers, views, and local SQL database configurations).
+*   `deckflow_agent/`: Python desktop agent source code:
+    - `actions/`: Modular action processors (`app_actions.py`, `media_actions.py`, `system_actions.py`).
+    - `manager/`: UI elements (`ui/main_window.py`) and background configuration storage handlers.
+    - `server/`: Handles the server networking protocols (`websocket_server.py`).
+    - `main.py`: Entrypoint for desktop app initialization and tray execution.
+*   `deckflow_agent_windows.zip`: Packaged release zip of the Windows agent executable.
+*   `deckflow_mobile_android.apk`: Release-ready Android package (APK) of the mobile controller.
+========================================================================

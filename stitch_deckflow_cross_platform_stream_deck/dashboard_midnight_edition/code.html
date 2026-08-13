@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DeckFlow Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-glow {
+            box-shadow: 0 0 30px rgba(75, 142, 255, 0.4);
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(0.98); }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        body {
+            background-color: #000000;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#e2e2e2",
+                        "surface-container-low": "#121212",
+                        "inverse-on-surface": "#303030",
+                        "on-tertiary-fixed": "#351000",
+                        "tertiary-fixed-dim": "#ffb595",
+                        "on-tertiary": "#571e00",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-primary-container": "#00285c",
+                        "on-primary-fixed-variant": "#004493",
+                        "surface-container-lowest": "#050505",
+                        "secondary-container": "#26467d",
+                        "on-surface-variant": "#c1c6d7",
+                        "outline-variant": "#2c2f38",
+                        "on-surface": "#e2e2e2",
+                        "primary": "#4b8eff",
+                        "surface-container-highest": "#242424",
+                        "outline": "#414755",
+                        "surface-tint": "#4b8eff",
+                        "on-secondary-fixed": "#001a41",
+                        "surface-dim": "#000000",
+                        "tertiary-container": "#ef6719",
+                        "on-error": "#690005",
+                        "inverse-primary": "#005bc1",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#7c2e00",
+                        "background": "#000000",
+                        "on-secondary-fixed-variant": "#26467d",
+                        "on-primary": "#002e69",
+                        "surface-variant": "#1a1a1a",
+                        "tertiary": "#ffb595",
+                        "surface-container-high": "#1a1a1a",
+                        "surface": "#000000",
+                        "on-secondary": "#082f65",
+                        "secondary": "#adc6ff",
+                        "on-primary-fixed": "#001a41",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#adc6ff",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-background": "#e2e2e2",
+                        "error-container": "#93000a",
+                        "on-secondary-container": "#98b5f3",
+                        "primary-container": "#4b8eff",
+                        "primary-fixed": "#d8e2ff",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-tertiary-container": "#4c1a00",
+                        "surface-bright": "#222222",
+                        "surface-container": "#0d0d0d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "safe-margin": "24px",
+                        "button-padding": "16px",
+                        "grid-gutter": "12px",
+                        "base": "8px",
+                        "container-gap": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-black text-on-background min-h-screen font-body-md overflow-x-hidden">
+<!-- Top App Bar -->
+<header class="fixed top-4 left-6 right-6 rounded-2xl backdrop-blur-3xl border border-white/10 shadow-2xl bg-surface-container/40 flex justify-between items-center px-6 h-16 z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="grid_view">grid_view</span>
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile font-bold tracking-tight text-white">DECKFLOW</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full border border-primary/20">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Live</span>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors p-2 rounded-lg" data-icon="sensors">sensors</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-28 pb-32 px-safe-margin max-w-md mx-auto">
+<!-- Connectivity Status Card -->
+<section class="mb-8">
+<div class="p-6 rounded-2xl backdrop-blur-3xl bg-surface-container/40 border border-white/10 shadow-xl flex items-center justify-between relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-all duration-700"></div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="desktop_windows">desktop_windows</span>
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider font-semibold">RAZOR-BLADE-PRO</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-outline">LATENCY:</span>
+<span class="font-label-sm text-label-sm text-primary">12ms</span>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<div class="px-3 py-1 bg-primary/20 border border-primary/30 rounded-full">
+<span class="font-label-sm text-label-sm text-primary font-bold">CONNECTED</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Control Grid (2x4) -->
+<section class="grid grid-cols-2 gap-grid-gutter">
+<!-- Spotify Tile -->
+<button class="aspect-square p-6 rounded-2xl backdrop-blur-3xl bg-surface-container/20 border border-white/5 shadow-lg flex flex-col items-center justify-center gap-3 transition-all active:scale-95 active:bg-primary/10 hover:border-primary/20 group">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px] group-hover:text-primary transition-colors" data-icon="audio_file">audio_file</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-white transition-colors">Spotify</span>
+</button>
+<!-- OBS Live Tile (Active State) -->
+<button class="aspect-square p-6 rounded-2xl backdrop-blur-3xl bg-primary/20 border border-primary/40 active-glow flex flex-col items-center justify-center gap-3 transition-all active:scale-95 group relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/5 animate-pulse-soft"></div>
+<span class="material-symbols-outlined text-primary text-[32px] drop-shadow-[0_0_8px_rgba(75,142,255,0.8)]" data-icon="videocam" style="font-variation-settings: 'FILL' 1;">videocam</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">OBS Live</span>
+</button>
+<!-- Mute Tile -->
+<button class="aspect-square p-6 rounded-2xl backdrop-blur-3xl bg-surface-container/20 border border-white/5 shadow-lg flex flex-col items-center justify-center gap-3 transition-all active:scale-95 active:bg-primary/10 hover:border-primary/20 group">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px] group-hover:text-primary transition-colors" data-icon="mic_off">mic_off</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-white transition-colors">Mute Mic</span>
+</button>
+<!-- Volume Tile -->
+<button class="aspect-square p-6 rounded-2xl backdrop-blur-3xl bg-surface-container/20 border border-white/5 shadow-lg flex flex-col items-center justify-center gap-3 transition-all active:scale-95 active:bg-primary/10 hover:border-primary/20 group">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px] group-hover:text-primary transition-colors" data-icon="volume_up">volume_up</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-white transition-colors">Volume</span>
+</button>
+<!-- Discord Tile -->
+<button class="aspect-square p-6 rounded-2xl backdrop-blur-3xl bg-surface-container/20 border border-white/5 shadow-lg flex flex-col items-center justify-center gap-3 transition-all active:scale-95 active:bg-primary/10 hover:border-primary/20 group">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px] group-hover:text-primary transition-colors" data-icon="forum">forum</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-white transition-colors">Discord</span>
+</button>
+<!-- Scene Switcher -->
+<button class="aspect-square p-6 rounded-2xl backdrop-blur-3xl bg-surface-container/20 border border-white/5 shadow-lg flex flex-col items-center justify-center gap-3 transition-all active:scale-95 active:bg-primary/10 hover:border-primary/20 group">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px] group-hover:text-primary transition-colors" data-icon="layers">layers</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-white transition-colors">Scenes</span>
+</button>
+<!-- Browser Tile -->
+<button class="aspect-square p-6 rounded-2xl backdrop-blur-3xl bg-surface-container/20 border border-white/5 shadow-lg flex flex-col items-center justify-center gap-3 transition-all active:scale-95 active:bg-primary/10 hover:border-primary/20 group">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px] group-hover:text-primary transition-colors" data-icon="language">language</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-white transition-colors">Browser</span>
+</button>
+<!-- Record Tile -->
+<button class="aspect-square p-6 rounded-2xl backdrop-blur-3xl bg-surface-container/20 border border-white/5 shadow-lg flex flex-col items-center justify-center gap-3 transition-all active:scale-95 active:bg-primary/10 hover:border-primary/20 group">
+<span class="material-symbols-outlined text-on-surface-variant text-[32px] group-hover:text-error transition-colors" data-icon="fiber_manual_record">fiber_manual_record</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant group-hover:text-white transition-colors">Record</span>
+</button>
+</section>
+<!-- Active Context Preview -->
+<section class="mt-8">
+<div class="rounded-2xl overflow-hidden backdrop-blur-xl bg-surface-container/30 border border-white/5 h-44 relative group">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-30 group-hover:opacity-40 transition-opacity duration-1000" data-alt="A cinematic gaming setup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPwcq9uByP-yn1o6C_LbGFNnlXVz4p0kNOW0xokSFCyHXSrNbbr9QwuqJYw55tVJjBNmCx3cmCWJSQmpj7g8_QaIZM1rPrgfwIDxp2VsQVoCOGeci3gB9tbdPM6wiJq6bKnk29tAj7A0dq3-YODMr3NgkQ7GK_EuHJSCqEkzTncX9_Vjpv_Tllnb9XZY4aQ1J13MTyM0OtT8X3vrhMHlx1lmqMgx1cl3m-4MjDRLgs77KltYMc0pEA6Vrv3X_uErlmdqFGEgDx0lw"/>
+</div>
+<div class="relative z-10 p-5 h-full flex flex-col justify-end bg-gradient-to-t from-black via-black/60 to-transparent">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-1 font-bold">Now Streaming</span>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-white leading-tight">Elden Ring: Shadow of the Erdtree</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">1,204 Viewers • 02:14:32</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-8 left-6 right-6 z-50 flex justify-around items-center h-20 px-4 rounded-full backdrop-blur-3xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] bg-surface-container/50">
+<!-- Dashboard (Active) -->
+<a class="relative flex flex-col items-center justify-center text-primary after:content-[''] after:absolute after:-bottom-2 after:w-1 after:h-1 after:bg-primary after:rounded-full after:shadow-[0_0_12px_#4b8eff] transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined text-[28px]" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+</a>
+<!-- Monitoring -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-white transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined text-[28px]" data-icon="monitoring">monitoring</span>
+</a>
+<!-- Layers/Scenes -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-white transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined text-[28px]" data-icon="layers">layers</span>
+</a>
+<!-- Settings -->
+<a class="flex flex-col items-center justify-center text-outline hover:text-white transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined text-[28px]" data-icon="settings">settings</span>
+</a>
+</nav>
+<script>
+    // Micro-interaction for tiles
+    document.querySelectorAll('button').forEach(button => {
+        button.addEventListener('touchstart', () => {
+            button.classList.add('scale-95');
+        });
+        button.addEventListener('touchend', () => {
+            button.classList.remove('scale-95');
+        });
+    });
+</script>
+</body></html>

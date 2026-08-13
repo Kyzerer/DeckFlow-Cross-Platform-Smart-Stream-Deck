@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "606576816344",
+    "project_id": "deckflow-v3",
+    "storage_bucket": "deckflow-v3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:606576816344:android:8e027f271852a3fd9be7ad",
+        "android_client_info": {
+          "package_name": "com.deckflow.deckflow_mobile"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "606576816344-97f27iatvupp78epiu9k99plod8ri7hs.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.deckflow.deckflow_mobile",
+            "certificate_hash": "726030a8b84c4df69274f9d5ab850ce1bbfbee93"
+          }
+        },
+        {
+          "client_id": "606576816344-2b40sfhn2h93shv3uuedc2nhlmlr7qgn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBfdDoUgjclEvH84T5bBs6Hm-854xWhW5M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "606576816344-2b40sfhn2h93shv3uuedc2nhlmlr7qgn.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
