@@ -64,9 +64,10 @@ DeckFlow is a custom DIY Stream Deck solution that allows you to control your Wi
 ## 🚀 Installation & Setup
 
 ### Option 1: Quick Start (Pre-compiled Releases)
-If you do not wish to compile the code from source, you can find the pre-built packages in this repository:
-1.  **Windows Agent:** Extract [deckflow_agent_windows.zip](./deckflow_agent_windows.zip) and run the executable inside.
-2.  **Android App:** Download and install [deckflow_mobile_android.apk](./deckflow_mobile_android.apk) directly on your device.
+If you do not wish to compile the code from source, you can find the pre-built packages in the [installation apk&exe](./installation%20apk%26exe) directory:
+1.  **Windows Agent:** Run the setup installer [deckflow_installer.exe](./installation%20apk%26exe/deckflow_installer.exe).
+2.  **Android App:** Download and install [deckflow_mobile_android.apk](./installation%20apk%26exe/deckflow_mobile_android.apk) directly on your device.
+
 
 ---
 
